@@ -1,419 +1,324 @@
-import React, { useState } from 'react';
-import { Phone, Mail, CheckCircle, Shield, Award, Clock, Star, Wrench, Zap, Droplets, Wind, Hammer, Home, ArrowRight, X } from 'lucide-react';
-
-export default function ServiceDockWebsite() {
-  const [showBookingModal, setShowBookingModal] = useState(false);
-  const [selectedService, setSelectedService] = useState('');
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    service: '',
-    description: '',
-    address: '',
-    urgency: 'standard'
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  const services = [
-    { 
-      id: 'plumbing', 
-      name: 'Plumbing', 
-      icon: Droplets, 
-      description: 'Leaks, clogs, installations, and repairs',
-      examples: 'Leaky faucets, clogged drains, water heater issues, pipe repairs'
-    },
-    { 
-      id: 'electrical', 
-      name: 'Electrical', 
-      icon: Zap, 
-      description: 'Wiring, outlets, panels, and lighting',
-      examples: 'Outlet installation, lighting fixtures, panel upgrades, electrical troubleshooting'
-    },
-    { 
-      id: 'hvac', 
-      name: 'HVAC', 
-      icon: Wind, 
-      description: 'Heating, cooling, and ventilation systems',
-      examples: 'AC repair, furnace maintenance, thermostat installation, duct cleaning'
-    },
-    { 
-      id: 'handyman', 
-      name: 'Handyman', 
-      icon: Hammer, 
-      description: 'General repairs and home improvements',
-      examples: 'Drywall repair, furniture assembly, door installation, general fixes'
-    }
-  ];
-
-  const trustFactors = [
-    { icon: Shield, title: 'Fully Licensed', description: 'All contractors are licensed professionals in their trade' },
-    { icon: Award, title: '5+ Years Experience', description: 'Every pro has a proven track record of quality work' },
-    { icon: CheckCircle, title: 'Background Checked', description: 'Thoroughly vetted for your safety and peace of mind' },
-    { icon: Star, title: 'Insured & Bonded', description: 'Minimum $1M liability coverage on every job' }
-  ];
-
-  const handleServiceSelect = (serviceId) => {
-    setSelectedService(serviceId);
-    setFormData({ ...formData, service: serviceId });
-    setShowBookingModal(true);
-  };
-
-  const handleInputChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    // In real implementation, this would send to your backend/email
-    console.log('Form submitted:', formData);
-    setSubmitted(true);
-    setTimeout(() => {
-      setShowBookingModal(false);
-      setSubmitted(false);
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        service: '',
-        description: '',
-        address: '',
-        urgency: 'standard'
-      });
-    }, 3000);
-  };
-
-  return (
-    <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="bg-green-800 text-white sticky top-0 z-50 shadow-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-2">
-              <Home className="h-8 w-8" />
-              <h1 className="text-2xl font-bold">ServiceDock</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceDock - Professional Home Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 42rem;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="bg-green-800 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    <h1 class="text-2xl font-bold">ServiceDock</h1>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#services" class="hidden sm:block hover:text-green-200 transition">Services</a>
+                    <a href="#how-it-works" class="hidden sm:block hover:text-green-200 transition">How It Works</a>
+                    <button onclick="openModal()" class="bg-white text-green-800 px-6 py-2 rounded-lg font-semibold hover:bg-green-50 transition">
+                        Get Free Estimate
+                    </button>
+                </div>
             </div>
-            <div className="flex items-center space-x-6">
-              <a href="#services" className="hidden sm:block hover:text-green-200 transition">Services</a>
-              <a href="#how-it-works" className="hidden sm:block hover:text-green-200 transition">How It Works</a>
-              <button 
-                onClick={() => setShowBookingModal(true)}
-                className="bg-white text-green-800 px-6 py-2 rounded-lg font-semibold hover:bg-green-50 transition"
-              >
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-green-700 to-green-900 text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-6">
+                    Your Home. Our Expert Craftsmen. One Simple Click.
+                </h2>
+                <p class="text-xl mb-8 text-green-100">
+                    Connect with licensed, insured, and experienced home service professionals. Quality work, guaranteed.
+                </p>
+                <button onclick="openModal()" class="bg-white text-green-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition shadow-lg inline-flex items-center">
+                    Get Free Estimate
+                    <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Factors -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Why Choose ServiceDock?</h3>
+                <p class="text-lg text-gray-600">We only work with the best so you don't have to worry</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <svg class="h-8 w-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2 text-center">Fully Licensed</h4>
+                    <p class="text-gray-600 text-center">All contractors are licensed professionals in their trade</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <svg class="h-8 w-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2 text-center">5+ Years Experience</h4>
+                    <p class="text-gray-600 text-center">Every pro has a proven track record of quality work</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <svg class="h-8 w-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2 text-center">Background Checked</h4>
+                    <p class="text-gray-600 text-center">Thoroughly vetted for your safety and peace of mind</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto">
+                        <svg class="h-8 w-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2 text-center">Insured & Bonded</h4>
+                    <p class="text-gray-600 text-center">Minimum $1M liability coverage on every job</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">Our Services</h3>
+                <p class="text-lg text-gray-600">Click any service to request your free estimate</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Plumbing -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition cursor-pointer border-2 border-transparent hover:border-green-600 group" onclick="openModal('plumbing')">
+                    <div class="bg-green-50 w-16 h-16 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-100 transition">
+                        <svg class="h-8 w-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Plumbing</h4>
+                    <p class="text-gray-600 mb-3">Leaks, clogs, installations, and repairs</p>
+                    <p class="text-sm text-gray-500 mb-4">Leaky faucets, clogged drains, water heater issues, pipe repairs</p>
+                    <button class="w-full bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800 transition flex items-center justify-center">
+                        Request Estimate
+                        <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Electrical -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition cursor-pointer border-2 border-transparent hover:border-green-600 group" onclick="openModal('electrical')">
+                    <div class="bg-green-50 w-16 h-16 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-100 transition">
+                        <svg class="h-8 w-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Electrical</h4>
+                    <p class="text-gray-600 mb-3">Wiring, outlets, panels, and lighting</p>
+                    <p class="text-sm text-gray-500 mb-4">Outlet installation, lighting fixtures, panel upgrades, electrical troubleshooting</p>
+                    <button class="w-full bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800 transition flex items-center justify-center">
+                        Request Estimate
+                        <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- HVAC -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition cursor-pointer border-2 border-transparent hover:border-green-600 group" onclick="openModal('hvac')">
+                    <div class="bg-green-50 w-16 h-16 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-100 transition">
+                        <svg class="h-8 w-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">HVAC</h4>
+                    <p class="text-gray-600 mb-3">Heating, cooling, and ventilation systems</p>
+                    <p class="text-sm text-gray-500 mb-4">AC repair, furnace maintenance, thermostat installation, duct cleaning</p>
+                    <button class="w-full bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800 transition flex items-center justify-center">
+                        Request Estimate
+                        <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Handyman -->
+                <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition cursor-pointer border-2 border-transparent hover:border-green-600 group" onclick="openModal('handyman')">
+                    <div class="bg-green-50 w-16 h-16 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-100 transition">
+                        <svg class="h-8 w-8 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Handyman</h4>
+                    <p class="text-gray-600 mb-3">General repairs and home improvements</p>
+                    <p class="text-sm text-gray-500 mb-4">Drywall repair, furniture assembly, door installation, general fixes</p>
+                    <button class="w-full bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800 transition flex items-center justify-center">
+                        Request Estimate
+                        <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-bold text-gray-900 mb-4">How It Works</h3>
+                <p class="text-lg text-gray-600">Get help in three simple steps</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="bg-green-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4 mx-auto">1</div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Request Your Estimate</h4>
+                    <p class="text-gray-600">Click on a service, describe what you need, and submit your request online. Takes less than 2 minutes.</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4 mx-auto">2</div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Get Matched & Quoted</h4>
+                    <p class="text-gray-600">We'll connect you with a licensed pro who will contact you within 24 hours with a free estimate.</p>
+                </div>
+                <div class="text-center">
+                    <div class="bg-green-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4 mx-auto">3</div>
+                    <h4 class="text-xl font-bold text-gray-900 mb-2">Schedule & Relax</h4>
+                    <p class="text-gray-600">Approve the estimate, schedule a convenient time, and let our expert handle the rest.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-green-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-3xl font-bold mb-4">Ready to Get Started?</h3>
+            <p class="text-xl mb-8 text-green-100">Request your free estimate now - no obligation, no hassle</p>
+            <button onclick="openModal()" class="bg-white text-green-700 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition inline-flex items-center">
                 Get Free Estimate
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-green-700 to-green-900 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
-              Your Home. Our Expert Craftsmen. One Simple Click.
-            </h2>
-            <p className="text-xl mb-8 text-green-100">
-              Connect with licensed, insured, and experienced home service professionals. Quality work, guaranteed.
-            </p>
-            <button 
-              onClick={() => setShowBookingModal(true)}
-              className="bg-white text-green-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition shadow-lg inline-flex items-center"
-            >
-              Get Free Estimate <ArrowRight className="ml-2 h-5 w-5" />
+                <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
             </button>
-          </div>
         </div>
-      </section>
+    </section>
 
-      {/* Trust Factors */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">Why Choose ServiceDock?</h3>
-            <p className="text-lg text-gray-600">We only work with the best so you don't have to worry</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {trustFactors.map((factor, index) => (
-              <div key={index} className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
-                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto">
-                  <factor.icon className="h-8 w-8 text-green-700" />
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                        </svg>
+                        <h4 class="text-xl font-bold">ServiceDock</h4>
+                    </div>
+                    <p class="text-gray-400">Your trusted source for quality home services.</p>
                 </div>
-                <h4 className="text-xl font-bold text-gray-900 mb-2 text-center">{factor.title}</h4>
-                <p className="text-gray-600 text-center">{factor.description}</p>
-              </div>
-            ))}
-          </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#services" class="hover:text-white transition">Services</a></li>
+                        <li><a href="#how-it-works" class="hover:text-white transition">How It Works</a></li>
+                        <li><button onclick="openModal()" class="hover:text-white transition">Get Estimate</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            (555) 012-3456
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            hello@servicedock.com
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 ServiceDock. All rights reserved.</p>
+            </div>
         </div>
-      </section>
+    </footer>
 
-      {/* Services Section */}
-      <section id="services" className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">Our Services</h3>
-            <p className="text-lg text-gray-600">Click any service to request your free estimate</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((service) => (
-              <div 
-                key={service.id} 
-                className="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition cursor-pointer border-2 border-transparent hover:border-green-600 group"
-                onClick={() => handleServiceSelect(service.id)}
-              >
-                <div className="bg-green-50 w-16 h-16 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-100 transition">
-                  <service.icon className="h-8 w-8 text-green-700" />
-                </div>
-                <h4 className="text-xl font-bold text-gray-900 mb-2">{service.name}</h4>
-                <p className="text-gray-600 mb-3">{service.description}</p>
-                <p className="text-sm text-gray-500 mb-4">{service.examples}</p>
-                <button className="w-full bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800 transition flex items-center justify-center">
-                  Request Estimate <ArrowRight className="ml-2 h-4 w-4" />
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="sticky top-0 bg-white border-b border-gray-200 p-6 flex justify-between items-center">
+                <h3 class="text-2xl font-bold text-gray-900">Request Free Estimate</h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700 transition">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
                 </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How It Works */}
-      <section id="how-it-works" className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">How It Works</h3>
-            <p className="text-lg text-gray-600">Get help in three simple steps</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="bg-green-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4 mx-auto">
-                1
-              </div>
-              <h4 className="text-xl font-bold text-gray-900 mb-2">Request Your Estimate</h4>
-              <p className="text-gray-600">Click on a service, describe what you need, and submit your request online. Takes less than 2 minutes.</p>
-            </div>
-            <div className="text-center">
-              <div className="bg-green-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4 mx-auto">
-                2
-              </div>
-              <h4 className="text-xl font-bold text-gray-900 mb-2">Get Matched & Quoted</h4>
-              <p className="text-gray-600">We'll connect you with a licensed pro who will contact you within 24 hours with a free estimate.</p>
-            </div>
-            <div className="text-center">
-              <div className="bg-green-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4 mx-auto">
-                3
-              </div>
-              <h4 className="text-xl font-bold text-gray-900 mb-2">Schedule & Relax</h4>
-              <p className="text-gray-600">Approve the estimate, schedule a convenient time, and let our expert handle the rest.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 bg-green-700 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h3 className="text-3xl font-bold mb-4">Ready to Get Started?</h3>
-          <p className="text-xl mb-8 text-green-100">Request your free estimate now - no obligation, no hassle</p>
-          <button 
-            onClick={() => setShowBookingModal(true)}
-            className="bg-white text-green-700 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition inline-flex items-center"
-          >
-            Get Free Estimate <ArrowRight className="ml-2 h-5 w-5" />
-          </button>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <Home className="h-6 w-6" />
-                <h4 className="text-xl font-bold">ServiceDock</h4>
-              </div>
-              <p className="text-gray-400">Your trusted source for quality home services.</p>
-            </div>
-            <div>
-              <h4 className="text-lg font-bold mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="#services" className="hover:text-white transition">Services</a></li>
-                <li><a href="#how-it-works" className="hover:text-white transition">How It Works</a></li>
-                <li><button onClick={() => setShowBookingModal(true)} className="hover:text-white transition">Get Estimate</button></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-lg font-bold mb-4">Contact</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li className="flex items-center"><Phone className="h-4 w-4 mr-2" /> (555) 012-3456</li>
-                <li className="flex items-center"><Mail className="h-4 w-4 mr-2" /> hello@servicedock.com</li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 ServiceDock. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
-
-      {/* Booking Modal */}
-      {showBookingModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex justify-between items-center">
-              <h3 className="text-2xl font-bold text-gray-900">Request Free Estimate</h3>
-              <button 
-                onClick={() => setShowBookingModal(false)}
-                className="text-gray-500 hover:text-gray-700 transition"
-              >
-                <X className="h-6 w-6" />
-              </button>
             </div>
 
-            {!submitted ? (
-              <form onSubmit={handleSubmit} className="p-6 space-y-6">
-                {/* Service Selection */}
+            <form id="bookingForm" class="p-6 space-y-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    What service do you need? *
-                  </label>
-                  <select
-                    name="service"
-                    value={formData.service}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                  >
-                    <option value="">Select a service</option>
-                    {services.map(service => (
-                      <option key={service.id} value={service.id}>{service.name}</option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Description */}
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Describe what you need *
-                  </label>
-                  <textarea
-                    name="description"
-                    value={formData.description}
-                    onChange={handleInputChange}
-                    required
-                    rows="4"
-                    placeholder="Please describe the work you need done, any specific issues, and when you'd like it completed..."
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                  />
-                </div>
-
-                {/* Contact Info */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
-                      Phone Number *
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleInputChange}
-                      required
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    Service Address *
-                  </label>
-                  <input
-                    type="text"
-                    name="address"
-                    value={formData.address}
-                    onChange={handleInputChange}
-                    required
-                    placeholder="Street address, city, state, zip"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                  />
-                </div>
-
-                {/* Urgency */}
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    When do you need this done? *
-                  </label>
-                  <select
-                    name="urgency"
-                    value={formData.urgency}
-                    onChange={handleInputChange}
-                    required
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                  >
-                    <option value="emergency">Emergency (ASAP)</option>
-                    <option value="urgent">Within 1-2 days</option>
-                    <option value="standard">Within a week</option>
-                    <option value="flexible">Flexible timing</option>
-                  </select>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-green-700 text-white py-4 rounded-lg font-bold text-lg hover:bg-green-800 transition"
-                >
-                  Submit Request
-                </button>
-
-                <p className="text-sm text-gray-500 text-center">
-                  By submitting, you agree to be contacted by ServiceDock and matched contractors about your request.
-                </p>
-              </form>
-            ) : (
-              <div className="p-12 text-center">
-                <div className="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
-                  <CheckCircle className="h-10 w-10 text-green-700" />
-                </div>
-                <h4 className="text-2xl font-bold text-gray-900 mb-4">Request Submitted!</h4>
-                <p className="text-lg text-gray-600 mb-2">
-                  We've received your request and are matching you with a qualified professional.
-                </p>
-                <p className="text-gray-600">
-                  You'll receive a call or email within 24 hours with your free estimate.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">What service do you need? *</label>
+                    <select id="service" name="service" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                        <option value="">Select a service</option>
+                        <option value="plumbing">Plumbing</option>
+                        <option value="electrical">Electrical
