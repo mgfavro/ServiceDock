@@ -1,0 +1,419 @@
+import React, { useState } from 'react';
+import { Phone, Mail, CheckCircle, Shield, Award, Clock, Star, Wrench, Zap, Droplets, Wind, Hammer, Home, ArrowRight, X } from 'lucide-react';
+
+export default function ServiceDockWebsite() {
+  const [showBookingModal, setShowBookingModal] = useState(false);
+  const [selectedService, setSelectedService] = useState('');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    service: '',
+    description: '',
+    address: '',
+    urgency: 'standard'
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const services = [
+    { 
+      id: 'plumbing', 
+      name: 'Plumbing', 
+      icon: Droplets, 
+      description: 'Leaks, clogs, installations, and repairs',
+      examples: 'Leaky faucets, clogged drains, water heater issues, pipe repairs'
+    },
+    { 
+      id: 'electrical', 
+      name: 'Electrical', 
+      icon: Zap, 
+      description: 'Wiring, outlets, panels, and lighting',
+      examples: 'Outlet installation, lighting fixtures, panel upgrades, electrical troubleshooting'
+    },
+    { 
+      id: 'hvac', 
+      name: 'HVAC', 
+      icon: Wind, 
+      description: 'Heating, cooling, and ventilation systems',
+      examples: 'AC repair, furnace maintenance, thermostat installation, duct cleaning'
+    },
+    { 
+      id: 'handyman', 
+      name: 'Handyman', 
+      icon: Hammer, 
+      description: 'General repairs and home improvements',
+      examples: 'Drywall repair, furniture assembly, door installation, general fixes'
+    }
+  ];
+
+  const trustFactors = [
+    { icon: Shield, title: 'Fully Licensed', description: 'All contractors are licensed professionals in their trade' },
+    { icon: Award, title: '5+ Years Experience', description: 'Every pro has a proven track record of quality work' },
+    { icon: CheckCircle, title: 'Background Checked', description: 'Thoroughly vetted for your safety and peace of mind' },
+    { icon: Star, title: 'Insured & Bonded', description: 'Minimum $1M liability coverage on every job' }
+  ];
+
+  const handleServiceSelect = (serviceId) => {
+    setSelectedService(serviceId);
+    setFormData({ ...formData, service: serviceId });
+    setShowBookingModal(true);
+  };
+
+  const handleInputChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // In real implementation, this would send to your backend/email
+    console.log('Form submitted:', formData);
+    setSubmitted(true);
+    setTimeout(() => {
+      setShowBookingModal(false);
+      setSubmitted(false);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        service: '',
+        description: '',
+        address: '',
+        urgency: 'standard'
+      });
+    }, 3000);
+  };
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Header */}
+      <header className="bg-green-800 text-white sticky top-0 z-50 shadow-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex justify-between items-center">
+            <div className="flex items-center space-x-2">
+              <Home className="h-8 w-8" />
+              <h1 className="text-2xl font-bold">ServiceDock</h1>
+            </div>
+            <div className="flex items-center space-x-6">
+              <a href="#services" className="hidden sm:block hover:text-green-200 transition">Services</a>
+              <a href="#how-it-works" className="hidden sm:block hover:text-green-200 transition">How It Works</a>
+              <button 
+                onClick={() => setShowBookingModal(true)}
+                className="bg-white text-green-800 px-6 py-2 rounded-lg font-semibold hover:bg-green-50 transition"
+              >
+                Get Free Estimate
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-green-700 to-green-900 text-white py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto">
+            <h2 className="text-4xl sm:text-5xl font-bold mb-6">
+              Your Home. Our Expert Craftsmen. One Simple Click.
+            </h2>
+            <p className="text-xl mb-8 text-green-100">
+              Connect with licensed, insured, and experienced home service professionals. Quality work, guaranteed.
+            </p>
+            <button 
+              onClick={() => setShowBookingModal(true)}
+              className="bg-white text-green-800 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition shadow-lg inline-flex items-center"
+            >
+              Get Free Estimate <ArrowRight className="ml-2 h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Factors */}
+      <section className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">Why Choose ServiceDock?</h3>
+            <p className="text-lg text-gray-600">We only work with the best so you don't have to worry</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {trustFactors.map((factor, index) => (
+              <div key={index} className="bg-white p-6 rounded-xl shadow-md hover:shadow-lg transition">
+                <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 mx-auto">
+                  <factor.icon className="h-8 w-8 text-green-700" />
+                </div>
+                <h4 className="text-xl font-bold text-gray-900 mb-2 text-center">{factor.title}</h4>
+                <p className="text-gray-600 text-center">{factor.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">Our Services</h3>
+            <p className="text-lg text-gray-600">Click any service to request your free estimate</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((service) => (
+              <div 
+                key={service.id} 
+                className="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition cursor-pointer border-2 border-transparent hover:border-green-600 group"
+                onClick={() => handleServiceSelect(service.id)}
+              >
+                <div className="bg-green-50 w-16 h-16 rounded-lg flex items-center justify-center mb-4 group-hover:bg-green-100 transition">
+                  <service.icon className="h-8 w-8 text-green-700" />
+                </div>
+                <h4 className="text-xl font-bold text-gray-900 mb-2">{service.name}</h4>
+                <p className="text-gray-600 mb-3">{service.description}</p>
+                <p className="text-sm text-gray-500 mb-4">{service.examples}</p>
+                <button className="w-full bg-green-700 text-white py-3 rounded-lg font-semibold hover:bg-green-800 transition flex items-center justify-center">
+                  Request Estimate <ArrowRight className="ml-2 h-4 w-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section id="how-it-works" className="py-16 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">How It Works</h3>
+            <p className="text-lg text-gray-600">Get help in three simple steps</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="bg-green-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4 mx-auto">
+                1
+              </div>
+              <h4 className="text-xl font-bold text-gray-900 mb-2">Request Your Estimate</h4>
+              <p className="text-gray-600">Click on a service, describe what you need, and submit your request online. Takes less than 2 minutes.</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-green-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4 mx-auto">
+                2
+              </div>
+              <h4 className="text-xl font-bold text-gray-900 mb-2">Get Matched & Quoted</h4>
+              <p className="text-gray-600">We'll connect you with a licensed pro who will contact you within 24 hours with a free estimate.</p>
+            </div>
+            <div className="text-center">
+              <div className="bg-green-700 text-white w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4 mx-auto">
+                3
+              </div>
+              <h4 className="text-xl font-bold text-gray-900 mb-2">Schedule & Relax</h4>
+              <p className="text-gray-600">Approve the estimate, schedule a convenient time, and let our expert handle the rest.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-16 bg-green-700 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h3 className="text-3xl font-bold mb-4">Ready to Get Started?</h3>
+          <p className="text-xl mb-8 text-green-100">Request your free estimate now - no obligation, no hassle</p>
+          <button 
+            onClick={() => setShowBookingModal(true)}
+            className="bg-white text-green-700 px-8 py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition inline-flex items-center"
+          >
+            Get Free Estimate <ArrowRight className="ml-2 h-5 w-5" />
+          </button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-900 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+              <div className="flex items-center space-x-2 mb-4">
+                <Home className="h-6 w-6" />
+                <h4 className="text-xl font-bold">ServiceDock</h4>
+              </div>
+              <p className="text-gray-400">Your trusted source for quality home services.</p>
+            </div>
+            <div>
+              <h4 className="text-lg font-bold mb-4">Quick Links</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#services" className="hover:text-white transition">Services</a></li>
+                <li><a href="#how-it-works" className="hover:text-white transition">How It Works</a></li>
+                <li><button onClick={() => setShowBookingModal(true)} className="hover:text-white transition">Get Estimate</button></li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="text-lg font-bold mb-4">Contact</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li className="flex items-center"><Phone className="h-4 w-4 mr-2" /> (555) 012-3456</li>
+                <li className="flex items-center"><Mail className="h-4 w-4 mr-2" /> hello@servicedock.com</li>
+              </ul>
+            </div>
+          </div>
+          <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+            <p>&copy; 2024 ServiceDock. All rights reserved.</p>
+          </div>
+        </div>
+      </footer>
+
+      {/* Booking Modal */}
+      {showBookingModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex justify-between items-center">
+              <h3 className="text-2xl font-bold text-gray-900">Request Free Estimate</h3>
+              <button 
+                onClick={() => setShowBookingModal(false)}
+                className="text-gray-500 hover:text-gray-700 transition"
+              >
+                <X className="h-6 w-6" />
+              </button>
+            </div>
+
+            {!submitted ? (
+              <form onSubmit={handleSubmit} className="p-6 space-y-6">
+                {/* Service Selection */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    What service do you need? *
+                  </label>
+                  <select
+                    name="service"
+                    value={formData.service}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  >
+                    <option value="">Select a service</option>
+                    {services.map(service => (
+                      <option key={service.id} value={service.id}>{service.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Description */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Describe what you need *
+                  </label>
+                  <textarea
+                    name="description"
+                    value={formData.description}
+                    onChange={handleInputChange}
+                    required
+                    rows="4"
+                    placeholder="Please describe the work you need done, any specific issues, and when you'd like it completed..."
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  />
+                </div>
+
+                {/* Contact Info */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Your Name *
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      required
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    Service Address *
+                  </label>
+                  <input
+                    type="text"
+                    name="address"
+                    value={formData.address}
+                    onChange={handleInputChange}
+                    required
+                    placeholder="Street address, city, state, zip"
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  />
+                </div>
+
+                {/* Urgency */}
+                <div>
+                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    When do you need this done? *
+                  </label>
+                  <select
+                    name="urgency"
+                    value={formData.urgency}
+                    onChange={handleInputChange}
+                    required
+                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                  >
+                    <option value="emergency">Emergency (ASAP)</option>
+                    <option value="urgent">Within 1-2 days</option>
+                    <option value="standard">Within a week</option>
+                    <option value="flexible">Flexible timing</option>
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full bg-green-700 text-white py-4 rounded-lg font-bold text-lg hover:bg-green-800 transition"
+                >
+                  Submit Request
+                </button>
+
+                <p className="text-sm text-gray-500 text-center">
+                  By submitting, you agree to be contacted by ServiceDock and matched contractors about your request.
+                </p>
+              </form>
+            ) : (
+              <div className="p-12 text-center">
+                <div className="bg-green-100 w-20 h-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                  <CheckCircle className="h-10 w-10 text-green-700" />
+                </div>
+                <h4 className="text-2xl font-bold text-gray-900 mb-4">Request Submitted!</h4>
+                <p className="text-lg text-gray-600 mb-2">
+                  We've received your request and are matching you with a qualified professional.
+                </p>
+                <p className="text-gray-600">
+                  You'll receive a call or email within 24 hours with your free estimate.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
